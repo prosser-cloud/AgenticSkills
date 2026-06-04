@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Skill xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Platform skill for issues specifically related to Docker containerization, container deployment, Docker networking, and container runtime problems. Choose when the primary issue is Docker-specific, not the application running in containers.</description>
+    <label>Docker Container Support</label>
+</Skill>

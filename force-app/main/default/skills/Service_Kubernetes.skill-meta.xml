@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Skill xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Platform skill for Kubernetes orchestration issues, pod management, cluster configuration, and K8s networking problems. Select when the issue involves Kubernetes concepts rather than individual containers.</description>
+    <label>Kubernetes Platform Support</label>
+</Skill>

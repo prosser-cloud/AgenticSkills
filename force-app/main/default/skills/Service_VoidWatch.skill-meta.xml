@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Skill xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Application skill for log management, log analysis, and log-based alerting issues. Choose when the primary concern is log collection, parsing, or log-based insights.</description>
+    <label>VoidWatch Log Management</label>
+</Skill>

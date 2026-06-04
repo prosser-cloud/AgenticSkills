@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Skill xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Language skill for customers communicating in French, requiring French-language technical support or France/francophone regional assistance.</description>
+    <label>French Language Support</label>
+</Skill>

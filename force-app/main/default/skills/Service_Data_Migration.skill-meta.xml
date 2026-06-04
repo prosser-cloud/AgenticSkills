@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Skill xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Activity skill for data schema upgrades, format conversions, legacy system migrations, and data transformation issues. Choose when customers need to migrate between data formats, upgrade schemas, or transition from deprecated systems.</description>
+    <label>Data Migration Support</label>
+</Skill>

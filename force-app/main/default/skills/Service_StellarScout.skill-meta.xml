@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Skill xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Application skill for StellarScout agent-specific issues including agent installation, configuration, data collection problems, and agent performance. Choose when the issue is specifically with the monitoring agent itself.</description>
+    <label>StellarScout Agent Support</label>
+</Skill>

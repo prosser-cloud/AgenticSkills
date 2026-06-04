@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>s8YJ+85yfPGcFPlIGmpJCYq3fkmRpRVZfWXlD9f4wLU=_1</activeVersionIdentifier>
+    <developerName>Describe_Files</developerName>
+    <masterLabel>Describe Files</masterLabel>
+    <templateVersions>
+        <content>Your job is to describe in detail what is in the attached document. OCR the text and include it in your output, describe anything that cannot be OCRd. 
+
+The output will be used by an AI agent in one of several ways:
+1. Assisting a customer with a technical issue
+2. Assisting a customer with an order
+3. Assisting an employee with finding information
+
+
+</content>
+        <inputs>
+            <apiName>Content_Document</apiName>
+            <definition>SOBJECT://ContentDocument</definition>
+            <masterLabel>Content Document</masterLabel>
+            <referenceName>Input:Content_Document</referenceName>
+            <required>true</required>
+        </inputs>
+        <primaryModel>sfdc_ai__DefaultOpenAIGPT4OmniMini</primaryModel>
+        <status>Published</status>
+        <versionIdentifier>s8YJ+85yfPGcFPlIGmpJCYq3fkmRpRVZfWXlD9f4wLU=_1</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

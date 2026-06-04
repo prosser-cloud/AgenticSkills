@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Skill xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Activity skill for Mobile Deposit Capture (MDC) module issues, banking integration problems, deposit processing failures, and mobile banking platform troubleshooting. Choose when customers experience problems specifically with mobile deposit functionality.</description>
+    <label>Mobile Deposit Support</label>
+</Skill>

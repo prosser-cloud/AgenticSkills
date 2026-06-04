@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Skill xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Platform skill for Windows-specific deployment issues, Windows services, registry problems, and Windows-native integrations. Choose when the issue is Windows OS-specific rather than application-specific.</description>
+    <label>Windows Environment Support</label>
+</Skill>

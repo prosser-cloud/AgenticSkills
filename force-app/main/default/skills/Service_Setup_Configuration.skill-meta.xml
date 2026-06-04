@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Skill xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Activity skill for initial system setup, first-time configuration, and getting started guidance. Choose when the customer is implementing for the first time, not fixing existing issues.</description>
+    <label>Setup and Configuration</label>
+</Skill>

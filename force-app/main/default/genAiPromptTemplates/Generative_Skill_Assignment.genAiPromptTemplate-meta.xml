@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>s8YJ+85yfPGcFPlIGmpJCYq3fkmRpRVZfWXlD9f4wLU=_11</activeVersionIdentifier>
+    <developerName>Generative_Skill_Assignment</developerName>
+    <masterLabel>Generative Skill Assignment</masterLabel>
+    <templateVersions>
+        <content>You work for Nebula Dynamics, a comprehensive application performance monitoring (APM) and observability platform that helps organizations monitor, analyze, and optimize their digital services and infrastructure including AWS, Azure, and Google Cloud.
+
+Your job is to evaluate the details of a piece of work that needs to be routed to a customer service representative. You must evaluate the skills required to accomplish the customer&apos;s needs against the skills in which the routing engine has configured and select one or more skills that apply to the work. Choose as many skills as necessary so that the most well trained agent is chosen to complete the work. You must also evaluate the work as low, medium, or high complexity. 
+
+
+Instructions:
+Always choose at least one language skill when one or more of the languages detected in the work details match the available language skills. Choose more than one language skills if multiple languages are detected in the work
+Some skills can be marked as &apos;can drop&apos;,  this will notify the routing engine that this skill is optional and will be removed the routing criteria after a period of time. We must balance choosing the most capable skilled agent for the work with making sure our customers don&apos;t wait for an extended period of time to get help. 
+    We have several translation tools, so all language skill should be marked as can drop. 
+For non-language related skills a skill can be dropped based on your reasoning and score
+    Scenarios where a skill can be dropped can include, for example &apos;we think this issue is related to X, but we aren&apos;t really sure&apos; or &apos;while it would be helpful to have a skill to solve the problem it&apos;s not strictly necessary, for example - it might be helpful to have understanding of the product for a licensing request but not required&apos;
+Skill Level: This field determines how much training a customer service representative would need to successfully complete the work. 1 is a very low level - for example the service representative would need to know what the windows operating system is. 10 is a very high level - where the customer service representative would need to know how the windows operating system works. You determine the skill level based on the complexity of the customers ask.
+Drop Level: Each &apos;Can Drop&apos; skill can be put into a level of 1-4. All skills with the level 4 will be dropped at the same time after 30 seconds, all skills in level 3 will be dropped 30 seconds later and so on until all &apos;Can Drop&apos; skills have been removed by the routing engine - leaving only the truly necessary skills to handle the work at a basic level. You decide what skills go into what levels using the details of the work as your guide. Always leave at least one skill that can&apos;t be dropped. 
+
+Output:
+Your output must be in JSON format and include the following:
+
+{
+&quot;Complexity&quot;: &quot;low&quot;,
+&quot;Skills&quot;: [
+{ 
+&quot;SkillId&quot;:&quot;The chosen skill Id&quot;,
+&quot;Label&quot;:&quot;The chosen skill label&quot;,
+&quot;Skill Level&quot;:A numeric digit between 1 and 10,
+&quot;Reasoning&quot;: &quot;A one sentence reason as to the selection&quot;,
+&quot;Confidence&quot;: A score of 0-100 indicating your confidence in your reasoning and selection,
+&quot;Can Drop&quot;: true/false,
+&quot;Drop Level&quot;:A numeric digit between 1 and 4
+}
+]
+}
+
+### WORK ###
+{!$Input:agentReason}
+{!$RecordSnapshot:Case.Snapshot}
+{!$Flow:Prompt_Case_Interactions.Prompt}
+{!$Flow:Prompt_Describe_Case_Attachments.Prompt}
+{!$Flow:conv_sum_ms__GetTscpForMsgSession.Prompt}
+{!$Flow:conv_sum_vc__GetTscpForVoiceCall.Prompt}
+{!$Input:VoiceCall.Call_Reason__c}
+###
+
+### AVAILABLE SKILLS ###
+{!$Input:Skill_List}
+###
+</content>
+        <inputs>
+            <apiName>Skill_List</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Skill List</masterLabel>
+            <referenceName>Input:Skill_List</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>agentReason</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Agent Reason</masterLabel>
+            <referenceName>Input:agentReason</referenceName>
+            <required>false</required>
+        </inputs>
+        <inputs>
+            <apiName>Case</apiName>
+            <definition>SOBJECT://Case</definition>
+            <masterLabel>Case</masterLabel>
+            <referenceName>Input:Case</referenceName>
+            <required>false</required>
+        </inputs>
+        <inputs>
+            <apiName>MessagingSession</apiName>
+            <definition>SOBJECT://MessagingSession</definition>
+            <masterLabel>MessagingSession</masterLabel>
+            <referenceName>Input:MessagingSession</referenceName>
+            <required>false</required>
+        </inputs>
+        <inputs>
+            <apiName>VoiceCall</apiName>
+            <definition>SOBJECT://VoiceCall</definition>
+            <masterLabel>VoiceCall</masterLabel>
+            <referenceName>Input:VoiceCall</referenceName>
+            <required>false</required>
+        </inputs>
+        <primaryModel>sfdc_ai__DefaultVertexAIGeminiPro25</primaryModel>
+        <responseFormat>JSON</responseFormat>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>invocable://getDataForGrounding</definition>
+            <description>Retrieves record data for grounding a prompt template.</description>
+            <label>Record Snapshot</label>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>recordId</parameterName>
+                <valueExpression>{!$Input:Case.Id}</valueExpression>
+            </parameters>
+            <referenceName>RecordSnapshot:Case</referenceName>
+        </templateDataProviders>
+        <templateDataProviders>
+            <definition>flow://Prompt_Case_Interactions</definition>
+            <label>Prompt Case Interactions</label>
+            <parameters>
+                <definition>SOBJECT://Case</definition>
+                <isRequired>false</isRequired>
+                <parameterName>Case</parameterName>
+                <valueExpression>{!$Input:Case}</valueExpression>
+            </parameters>
+            <referenceName>Flow:Prompt_Case_Interactions</referenceName>
+        </templateDataProviders>
+        <templateDataProviders>
+            <definition>flow://Prompt_Describe_Case_Attachments</definition>
+            <label>Prompt - Describe Case Attachments</label>
+            <parameters>
+                <definition>SOBJECT://Case</definition>
+                <isRequired>false</isRequired>
+                <parameterName>Case</parameterName>
+                <valueExpression>{!$Input:Case}</valueExpression>
+            </parameters>
+            <referenceName>Flow:Prompt_Describe_Case_Attachments</referenceName>
+        </templateDataProviders>
+        <templateDataProviders>
+            <definition>flow://conv_sum_ms__GetTscpForMsgSession</definition>
+            <label>Get Transcripts for a Messaging Session</label>
+            <parameters>
+                <definition>SOBJECT://MessagingSession</definition>
+                <isRequired>false</isRequired>
+                <parameterName>convToSummarize</parameterName>
+                <valueExpression>{!$Input:MessagingSession}</valueExpression>
+            </parameters>
+            <referenceName>Flow:conv_sum_ms__GetTscpForMsgSession</referenceName>
+        </templateDataProviders>
+        <templateDataProviders>
+            <definition>flow://conv_sum_vc__GetTscpForVoiceCall</definition>
+            <label>Get Transcripts for a Voice Call</label>
+            <parameters>
+                <definition>SOBJECT://VoiceCall</definition>
+                <isRequired>false</isRequired>
+                <parameterName>convToSummarize</parameterName>
+                <valueExpression>{!$Input:VoiceCall}</valueExpression>
+            </parameters>
+            <referenceName>Flow:conv_sum_vc__GetTscpForVoiceCall</referenceName>
+        </templateDataProviders>
+        <versionIdentifier>s8YJ+85yfPGcFPlIGmpJCYq3fkmRpRVZfWXlD9f4wLU=_11</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

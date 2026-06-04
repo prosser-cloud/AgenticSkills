@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Skill xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Application skill for application performance analytics, APM dashboards, performance insights, and application health analysis. Select when the issue involves application performance interpretation.</description>
+    <label>GalaxyInsights Analytics</label>
+</Skill>

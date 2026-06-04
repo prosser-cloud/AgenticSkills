@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Skill xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Activity skill for reactive problem-solving of existing deployments, error resolution, and fixing broken functionality. Choose when the customer has a working system that has developed problems, rather than initial setup.</description>
+    <label>Technical Troubleshooting</label>
+</Skill>

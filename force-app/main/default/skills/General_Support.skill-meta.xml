@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Skill xmlns="http://soap.sforce.com/2006/04/metadata">
+    <assignments>
+        <profiles>
+            <profile>admin</profile>
+            <profile>sdo-service</profile>
+        </profiles>
+    </assignments>
+    <description>General support skill for handling diverse customer inquiries, basic troubleshooting, and providing general assistance across multiple product lines and service areas.</description>
+    <label>General Support</label>
+</Skill>

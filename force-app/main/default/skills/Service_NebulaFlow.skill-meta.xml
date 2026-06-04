@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Skill xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Application skill for business analytics, user experience analytics, and business impact analysis. Choose when the issue involves business metrics rather than technical performance.</description>
+    <label>NebulaFlow Business Analytics</label>
+</Skill>

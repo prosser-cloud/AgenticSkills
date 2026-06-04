@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Skill xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Application skill for data ingestion and collection pipeline issues, data quality problems, and metric collection configuration. Select when the issue involves data gathering processes.</description>
+    <label>CosmicHarvest Data Ingestion</label>
+</Skill>

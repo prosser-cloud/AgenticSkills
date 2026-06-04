@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Skill xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Activity skill for complex deployment projects, enterprise rollouts, and structured implementation planning. Choose when the scope involves significant deployment across multiple systems or environments.</description>
+    <label>Enterprise Implementation</label>
+</Skill>

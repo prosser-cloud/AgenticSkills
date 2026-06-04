@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Skill xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Platform skill for Linux-specific deployment issues, system services, package management, and Unix/Linux configuration problems. Select when the issue is Linux OS-specific.</description>
+    <label>Linux Environment Support</label>
+</Skill>

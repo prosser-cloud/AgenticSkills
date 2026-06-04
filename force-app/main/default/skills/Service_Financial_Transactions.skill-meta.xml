@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Skill xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Activity skill for handling payment processing failures, transaction validation errors, batch processing issues, and financial data integrity problems. Choose when customers experience transaction failures, error codes, or monetary value discrepancies.</description>
+    <label>Financial Transaction Support</label>
+</Skill>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Skill xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Platform skill for cloud provider-specific issues including AWS, Azure, GCP configuration, cloud networking, and cloud-native deployment challenges. Choose when the issue involves cloud provider services.</description>
+    <label>Cloud Platform Support</label>
+</Skill>
